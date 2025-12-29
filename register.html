@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="إنشاء حساب جديد في منصة صِلَة">
+    <title>تسجيل حساب جديد | صِلَة – SILA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+
+<body>
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="notification-toast" class="notification-toast hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <div class="language-bar">
+        <div class="container">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ar">العربية</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <div class="auth-left">
+                <div class="auth-brand">
+                    <h1>صِلَة<span>SILA</span></h1>
+                    <p data-i18n="hero.subtitle">منصتك المتكاملة للعلاقات العامة والتواصل الرقمي</p>
+                </div>
+                <div class="auth-illustration">
+                    <div class="illustration-shape shape-1"></div>
+                    <div class="illustration-shape shape-2"></div>
+                    <div class="illustration-shape shape-3"></div>
+                </div>
+
+                <div class="auth-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تجربة مجانية للخدمات الأساسية</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>لوحة تحكم متكاملة</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>دعم فني متميز</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-right">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2 data-i18n="auth.register.title">إنشاء حساب جديد</h2>
+                        <p data-i18n="auth.register.subtitle">انضم إلى صِلَة اليوم</p>
+                        <!-- Message for users coming from service request -->
+                        <div id="serviceMessage"
+                            style="display:none; background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; border-right: 4px solid #f59e0b;">
+                            <p style="color: #92400e; margin: 0; font-size: 0.95rem;">
+                                <i class="fas fa-info-circle"></i>
+                                لطلب خدمة جديدة، يرجى إنشاء حساب أولاً ثم ستتمكن من طلب الخدمة مباشرة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i>
+                                <span data-i18n="auth.register.fullName">الاسم الكامل</span>
+                            </label>
+                            <input type="text" id="name" name="name" required data-i18n="auth.register.fullName"
+                                placeholder="الاسم الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                <span data-i18n="auth.register.email">البريد الإلكتروني</span>
+                            </label>
+                            <input type="email" id="email" name="email" required data-i18n="auth.register.email"
+                                placeholder="البريد الإلكتروني">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                <span data-i18n="auth.register.phone">رقم الهاتف</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" required data-i18n="auth.register.phone"
+                                placeholder="رقم الهاتف">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">
+                                <i class="fas fa-building"></i>
+                                <span data-i18n="auth.register.company">اسم الشركة (اختياري)</span>
+                            </label>
+                            <input type="text" id="company" name="company" data-i18n="auth.register.company"
+                                placeholder="اسم الشركة">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                <span data-i18n="auth.register.password">كلمة المرور</span>
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="password" name="password" required
+                                    data-i18n="auth.register.password" placeholder="كلمة المرور" minlength="6">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                <i class="fas fa-lock"></i>
+                                <span data-i18n="auth.register.confirmPassword">تأكيد كلمة المرور</span>
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required
+                                    data-i18n="auth.register.confirmPassword" placeholder="تأكيد كلمة المرور">
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" required>
+                                <span>
+                                    <span data-i18n="auth.register.agree">أوافق على</span>
+                                    <a href="#" data-i18n="auth.register.terms">الشروط والأحكام</a>
+                                </span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-user-plus"></i>
+                            <span data-i18n="auth.register.submit">إنشاء الحساب</span>
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>
+                            <span data-i18n="auth.register.hasAccount">لديك حساب بالفعل؟</span>
+                            <a href="login.html" data-i18n="auth.register.login">تسجيل الدخول</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Check if user came from service request
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromService = urlParams.get('from');
+
+            if (fromService === 'service') {
+                document.getElementById('serviceMessage').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | صِلَة – SILA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <style>
+        .admin-container {
+            padding: var(--spacing-xl) 0;
+            background: var(--gray-50);
+            min-height: calc(100vh - 200px);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .admin-welcome h2 {
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .admin-welcome h2 span {
+            color: #dc2626;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            background: linear-gradient(180deg, #1e3a8a, #1e40af);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            color: white;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .admin-profile {
+            text-align: center;
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .admin-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border: 3px solid white;
+        }
+
+        .admin-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .admin-role {
+            opacity: 0.8;
+            font-size: 0.875rem;
+        }
+
+        .admin-menu {
+            list-style: none;
+        }
+
+        .admin-menu li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: 0.75rem 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .admin-menu a i {
+            width: 20px;
+        }
+
+        .logout-btn {
+            background: rgba(220, 38, 38, 0.2) !important;
+            margin-top: var(--spacing-md);
+        }
+
+        .logout-btn:hover {
+            background: rgba(220, 38, 38, 0.4) !important;
+        }
+
+        /* Main Content */
+        .admin-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        /* Section Panel */
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        /* Stats Grid */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            transition: transform var(--transition-fast);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .stat-icon.green {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .stat-icon.gold {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .stat-icon.purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .stat-info h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .stat-info p {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        /* Data Cards */
+        .data-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .data-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .data-card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .data-card-body {
+            padding: var(--spacing-lg);
+        }
+
+        /* Tables */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: var(--spacing-md);
+            text-align: right;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .admin-table th {
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .admin-table tr:hover {
+            background: var(--gray-50);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border: none;
+            background: transparent;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+            font-size: 1rem;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .action-btn.delete:hover {
+            color: #dc2626;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg);
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--gray-700);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .quick-action-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .quick-action-btn i {
+            font-size: 1.5rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-500);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #059669;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            display: none;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration:none;">
+                        <h1>
+                            <img src="assets/images/logo.jpg" alt="SILA Logo" class="nav-logo-img"
+                                style="height: 40px; vertical-align: middle; margin-left: 10px;">
+                            صِلَة<span class="logo-en">SILA</span>
+                        </h1>
+                    </a>
+                </div>
+                <div class="nav-actions">
+                    <span class="admin-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        مدير النظام
+                    </span>
+                    <button class="btn btn-outline btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        خروج
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="container">
+            <div class="admin-header">
+                <div class="admin-welcome">
+                    <h2>مرحباً، <span id="adminName">المدير</span></h2>
+                    <p>لوحة تحكم إدارة منصة صِلَة</p>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar">
+                    <div class="admin-profile">
+                        <div class="admin-avatar" id="adminAvatar">م</div>
+                        <div class="admin-name" id="profileName">المدير العام</div>
+                        <div class="admin-role">مدير النظام</div>
+                    </div>
+
+                    <ul class="admin-menu">
+                        <li><a class="active" onclick="showSection('dashboard')"><i
+                                    class="fas fa-tachometer-alt"></i><span>الرئيسية</span></a></li>
+                        <li><a onclick="showSection('users')"><i class="fas fa-users"></i><span>إدارة
+                                    المستخدمين</span></a></li>
+                        <li><a onclick="showSection('messages')"><i class="fas fa-envelope"></i><span>الرسائل</span></a>
+                        </li>
+                        <li><a onclick="showSection('requests')"><i class="fas fa-clipboard-list"></i><span>طلبات
+                                    الخدمات</span></a></li>
+                        <li><a onclick="showSection('settings')"><i class="fas fa-cog"></i><span>الإعدادات</span></a>
+                        </li>
+                        <li><a onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>تسجيل
+                                    الخروج</span></a></li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="admin-content">
+                    <!-- Dashboard Section -->
+                    <div id="section-dashboard" class="admin-section active">
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="totalUsers">0</h3>
+                                    <p>إجمالي المستخدمين</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="activeUsers">0</h3>
+                                    <p>المستخدمين النشطين</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon gold"><i class="fas fa-envelope"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="newMessages">0</h3>
+                                    <p>رسائل جديدة</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon purple"><i class="fas fa-clipboard-list"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="pendingRequests">0</h3>
+                                    <p>طلبات قيد الانتظار</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <div class="data-card-header">
+                                <h3 class="data-card-title"><i class="fas fa-bolt"></i> إجراءات سريعة</h3>
+                            </div>
+                            <div class="data-card-body">
+                                <div class="quick-actions">
+                                    <div class="quick-action-btn" onclick="showSection('users'); openAddUserModal();">
+                                        <i class="fas fa-user-plus"></i>
+                                        <span>إضافة مستخدم</span>
+                                    </div>
+                                    <div class="quick-action-btn" onclick="showSection('messages')">
+                                        <i class="fas fa-envelope-open"></i>
+                                        <span>عرض الرسائل</span>
+                                    </div>
+                                    <div class="quick-action-btn" onclick="showSection('requests')">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        <span>الطلبات</span>
+                                    </div>
+                                    <div class="quick-action-btn" onclick="showSection('settings')">
+                                        <i class="fas fa-cog"></i>
+                                        <span>الإعدادات</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <div class="data-card-header">
+                                <h3 class="data-card-title"><i class="fas fa-users"></i> أحدث المستخدمين</h3>
+                                <button class="btn btn-outline btn-sm" onclick="showSection('users')">عرض الكل</button>
+                            </div>
+                            <div class="data-card-body">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>المستخدم</th>
+                                            <th>البريد الإلكتروني</th>
+                                            <th>نوع العضوية</th>
+                                            <th>الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentUsersTable">
+                                        <tr>
+                                            <td colspan="4" class="text-center">جاري التحميل...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Section -->
+                    <div id="section-users" class="admin-section">
+                        <div class="data-card">
+                            <div class="data-card-header">
+                                <h3 class="data-card-title"><i class="fas fa-users"></i> إدارة المستخدمين</h3>
+                                <button class="btn btn-primary btn-sm" onclick="openAddUserModal()">
+                                    <i class="fas fa-plus"></i> إضافة مستخدم
+                                </button>
+                            </div>
+                            <div class="data-card-body">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم</th>
+                                            <th>البريد</th>
+                                            <th>الهاتف</th>
+                                            <th>نوع العضوية</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTable">
+                                        <tr>
+                                            <td colspan="6" class="text-center">جاري التحميل...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Section -->
+                    <div id="section-messages" class="admin-section">
+                        <div class="data-card">
+                            <div class="data-card-header">
+                                <h3 class="data-card-title"><i class="fas fa-envelope"></i> الرسائل الواردة</h3>
+                            </div>
+                            <div class="data-card-body">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم</th>
+                                            <th>البريد</th>
+                                            <th>الرسالة</th>
+                                            <th>التاريخ</th>
+                                            <th>الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="messagesTable">
+                                        <tr>
+                                            <td colspan="5" class="text-center">جاري التحميل...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Requests Section -->
+                    <div id="section-requests" class="admin-section">
+                        <div class="data-card">
+                            <div class="data-card-header">
+                                <h3 class="data-card-title"><i class="fas fa-clipboard-list"></i> طلبات الخدمات</h3>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <select id="requestStatusFilter" onchange="filterRequests()"
+                                        style="padding: 0.5rem; border-radius: var(--radius-md); border: 1px solid var(--gray-300);">
+                                        <option value="all">جميع الطلبات</option>
+                                        <option value="pending">قيد الانتظار</option>
+                                        <option value="in_progress">قيد التنفيذ</option>
+                                        <option value="completed">مكتملة</option>
+                                        <option value="cancelled">ملغية</option>
+                                    </select>
+                                    <button class="btn btn-outline btn-sm" onclick="loadServiceRequests()">
+                                        <i class="fas fa-sync"></i> تحديث
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="data-card-body">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>العميل</th>
+                                            <th>نوع الخدمة</th>
+                                            <th>التفاصيل</th>
+                                            <th>التاريخ</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="requestsTable">
+                                        <tr>
+                                            <td colspan="6" class="text-center">جاري التحميل...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="section-settings" class="admin-section">
+                        <div class="data-card">
+                            <div class="data-card-header">
+                                <h3 class="data-card-title"><i class="fas fa-cog"></i> إعدادات النظام</h3>
+                            </div>
+                            <div class="data-card-body">
+                                <div class="form-group">
+                                    <label>اسم المنصة</label>
+                                    <input type="text" value="صِلَة - SILA" id="platformName">
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني للتواصل</label>
+                                    <input type="email" value="info@sila-platform.com" id="contactEmail">
+                                </div>
+                                <div class="form-group">
+                                    <label>رقم الهاتف</label>
+                                    <input type="text" value="+213 XX XXX XXXX" id="contactPhone">
+                                </div>
+                                <button class="btn btn-primary" onclick="saveSettings()">
+                                    <i class="fas fa-save"></i> حفظ الإعدادات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إضافة مستخدم جديد</h3>
+                <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <form id="addUserForm" onsubmit="addUser(event)">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="text" name="phone">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>نوع العضوية</label>
+                    <select name="membership_type">
+                        <option value="free">مجاني</option>
+                        <option value="basic">أساسي</option>
+                        <option value="pro">احترافي</option>
+                        <option value="enterprise">مؤسسي</option>
+                        <option value="admin">مدير</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">
+                    <i class="fas fa-plus"></i> إضافة المستخدم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">تعديل بيانات المستخدم</h3>
+                <button class="modal-close" onclick="closeModal('editUserModal')">&times;</button>
+            </div>
+            <form id="editUserForm" onsubmit="updateUser(event)">
+                <input type="hidden" name="id" id="editUserId">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" name="name" id="editUserName" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="editUserEmail" disabled style="background: var(--gray-100);">
+                    <small style="color: var(--gray-500);">لا يمكن تغيير البريد الإلكتروني</small>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="text" name="phone" id="editUserPhone">
+                </div>
+                <div class="form-group">
+                    <label>نوع العضوية</label>
+                    <select name="membership_type" id="editUserType">
+                        <option value="free">مجاني</option>
+                        <option value="basic">أساسي</option>
+                        <option value="pro">احترافي</option>
+                        <option value="enterprise">مؤسسي</option>
+                        <option value="admin">مدير</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>حالة العضوية</label>
+                    <select name="membership_status" id="editUserStatus">
+                        <option value="active">نشط</option>
+                        <option value="inactive">غير نشط</option>
+                        <option value="suspended">موقوف</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">
+                    <i class="fas fa-save"></i> حفظ التعديلات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div id="requestDetailsModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">تفاصيل الطلب</h3>
+                <button class="modal-close" onclick="closeModal('requestDetailsModal')">&times;</button>
+            </div>
+            <div id="requestDetailsContent" style="white-space: pre-wrap; line-height: 1.8;">
+                جاري التحميل...
+            </div>
+            <div
+                style="margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 1px solid var(--gray-200);">
+                <label style="font-weight: 600; margin-bottom: 0.5rem; display: block;">تغيير الحالة:</label>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="hidden" id="currentRequestId">
+                    <button class="btn btn-outline btn-sm" onclick="changeRequestStatus('pending')"
+                        style="background: #fef3c7; border-color: #d97706; color: #92400e;">
+                        <i class="fas fa-clock"></i> قيد الانتظار
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="changeRequestStatus('in_progress')"
+                        style="background: #dbeafe; border-color: #1e40af; color: #1e40af;">
+                        <i class="fas fa-spinner"></i> قيد التنفيذ
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="changeRequestStatus('completed')"
+                        style="background: #d1fae5; border-color: #059669; color: #059669;">
+                        <i class="fas fa-check"></i> مكتمل
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="changeRequestStatus('cancelled')"
+                        style="background: #fee2e2; border-color: #dc2626; color: #dc2626;">
+                        <i class="fas fa-times"></i> ملغي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="padding: var(--spacing-lg) 0; background: var(--gray-900);">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p style="color: var(--gray-400);">© 2024 صِلَة – SILA. جميع الحقوق محفوظة - لوحة التحكم</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/i18n.js"></script>
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', () => {
+            const userStr = localStorage.getItem('sila_user');
+            const token = localStorage.getItem('sila_token');
+
+            if (!userStr || !token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(userStr);
+
+            if (user.membership_type !== 'admin') {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Set admin info
+            document.getElementById('adminName').textContent = user.name;
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('adminAvatar').textContent = user.name.charAt(0).toUpperCase();
+
+            // Load data
+            loadStats();
+            loadUsers();
+            loadMessages();
+            loadServiceRequests();
+        });
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            // Show selected
+            document.getElementById('section-' + sectionName).classList.add('active');
+            // Update menu
+            document.querySelectorAll('.admin-menu a').forEach(a => a.classList.remove('active'));
+            event.target.closest('a')?.classList.add('active');
+        }
+
+        // Show toast
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show' + (isError ? ' error' : '');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Load stats
+        async function loadStats() {
+            try {
+                // In production, fetch from API
+                document.getElementById('totalUsers').textContent = '5';
+                document.getElementById('activeUsers').textContent = '3';
+                document.getElementById('newMessages').textContent = '2';
+                document.getElementById('pendingRequests').textContent = '0';
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Load users
+        async function loadUsers() {
+            try {
+                const response = await fetch('api/get_users.php');
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    const users = result.data;
+                    const types = { 'free': 'مجاني', 'basic': 'أساسي', 'pro': 'احترافي', 'enterprise': 'مؤسسي', 'admin': 'مدير' };
+
+                    // Recent users (dashboard)
+                    document.getElementById('recentUsersTable').innerHTML = users.slice(0, 5).map(u => `
+                        <tr>
+                            <td><strong>${u.name}</strong></td>
+                            <td>${u.email}</td>
+                            <td>${types[u.membership_type] || u.membership_type}</td>
+                            <td><span class="status-badge status-active">نشط</span></td>
+                        </tr>
+                    `).join('');
+
+                    // All users
+                    document.getElementById('usersTable').innerHTML = users.map(u => {
+                        const isMainAdmin = u.email === 'admin@sila-platform.com';
+                        return `
+                        <tr>
+                            <td><strong>${u.name}</strong>${isMainAdmin ? ' <span style="color:#dc2626;font-size:0.75rem;">(المدير العام)</span>' : ''}</td>
+                            <td>${u.email}</td>
+                            <td>${u.phone || '-'}</td>
+                            <td>${types[u.membership_type] || u.membership_type}</td>
+                            <td><span class="status-badge ${u.membership_status === 'active' ? 'status-active' : 'status-pending'}">${u.membership_status === 'active' ? 'نشط' : 'غير نشط'}</span></td>
+                            <td>
+                                <button class="action-btn" title="تعديل" onclick='openEditUserModal(${JSON.stringify(u).replace(/'/g, "\\'")})'><i class="fas fa-edit"></i></button>
+                                ${isMainAdmin ? '' : `<button class="action-btn delete" title="حذف" onclick="deleteUser('${u.id}', '${u.email}')"><i class="fas fa-trash"></i></button>`}
+                            </td>
+                        </tr>
+                    `}).join('');
+
+                    document.getElementById('totalUsers').textContent = users.length;
+                    document.getElementById('activeUsers').textContent = users.filter(u => u.membership_status === 'active').length;
+                }
+            } catch (e) {
+                console.error(e);
+                // Show sample data
+                document.getElementById('recentUsersTable').innerHTML = `
+                    <tr><td colspan="4" class="text-center">تعذر تحميل البيانات</td></tr>
+                `;
+            }
+        }
+
+        // Load messages
+        async function loadMessages() {
+            try {
+                const response = await fetch('api/get_messages.php');
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    const messages = result.data;
+                    document.getElementById('messagesTable').innerHTML = messages.map(m => `
+                        <tr>
+                            <td><strong>${m.name}</strong></td>
+                            <td>${m.email}</td>
+                            <td>${m.message.substring(0, 50)}${m.message.length > 50 ? '...' : ''}</td>
+                            <td>${new Date(m.created_at).toLocaleDateString('ar')}</td>
+                            <td><span class="status-badge status-${m.status}">${m.status === 'new' ? 'جديد' : 'مقروء'}</span></td>
+                        </tr>
+                    `).join('');
+                    document.getElementById('newMessages').textContent = messages.filter(m => m.status === 'new').length;
+                }
+            } catch (e) {
+                console.error(e);
+                document.getElementById('messagesTable').innerHTML = `
+                    <tr><td colspan="5" class="text-center">لا توجد رسائل</td></tr>
+                `;
+            }
+        }
+
+        // Open add user modal
+        function openAddUserModal() {
+            document.getElementById('addUserModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Add user
+        async function addUser(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast('تم إضافة المستخدم بنجاح!');
+                    closeModal('addUserModal');
+                    form.reset();
+                    loadUsers();
+                } else {
+                    showToast(result.message || 'فشل إضافة المستخدم', true);
+                }
+            } catch (e) {
+                showToast('حدث خطأ في الاتصال', true);
+            }
+        }
+
+        // Delete user
+        async function deleteUser(userId, userEmail) {
+            // Prevent deleting main admin
+            if (userEmail === 'admin@sila-platform.com') {
+                showToast('لا يمكن حذف المدير العام', true);
+                return;
+            }
+
+            if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
+
+            try {
+                const response = await fetch('api/delete_user.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: userId })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast('تم حذف المستخدم بنجاح');
+                    loadUsers();
+                } else {
+                    showToast(result.message || 'فشل حذف المستخدم', true);
+                }
+            } catch (e) {
+                showToast('حدث خطأ في الاتصال', true);
+            }
+        }
+
+        // Open edit user modal
+        function openEditUserModal(user) {
+            document.getElementById('editUserId').value = user.id;
+            document.getElementById('editUserName').value = user.name;
+            document.getElementById('editUserEmail').value = user.email;
+            document.getElementById('editUserPhone').value = user.phone || '';
+            document.getElementById('editUserType').value = user.membership_type;
+            document.getElementById('editUserStatus').value = user.membership_status || 'active';
+            document.getElementById('editUserModal').classList.add('active');
+        }
+
+        // Update user
+        async function updateUser(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch('api/update_user.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast('تم تحديث بيانات المستخدم بنجاح!');
+                    closeModal('editUserModal');
+                    loadUsers();
+                } else {
+                    showToast(result.message || 'فشل تحديث البيانات', true);
+                }
+            } catch (e) {
+                showToast('حدث خطأ في الاتصال', true);
+            }
+        }
+
+        // Store all requests for filtering
+        let allRequests = [];
+
+        // Load service requests
+        async function loadServiceRequests() {
+            try {
+                const response = await fetch('api/get_service_requests.php');
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    allRequests = result.data;
+                    renderRequests(allRequests);
+
+                    // Update pending count
+                    const pendingCount = allRequests.filter(r => r.status === 'pending').length;
+                    document.getElementById('pendingRequests').textContent = pendingCount;
+                } else {
+                    document.getElementById('requestsTable').innerHTML = `
+                        <tr><td colspan="6" class="text-center">لا توجد طلبات</td></tr>
+                    `;
+                }
+            } catch (e) {
+                console.error(e);
+                document.getElementById('requestsTable').innerHTML = `
+                    <tr><td colspan="6" class="text-center">تعذر تحميل الطلبات</td></tr>
+                `;
+            }
+        }
+
+        // Render requests table
+        function renderRequests(requests) {
+            const statusLabels = {
+                'pending': 'قيد الانتظار',
+                'in_progress': 'قيد التنفيذ',
+                'completed': 'مكتمل',
+                'cancelled': 'ملغي'
+            };
+            const statusClasses = {
+                'pending': 'status-pending',
+                'in_progress': 'status-new',
+                'completed': 'status-active',
+                'cancelled': 'status-pending'
+            };
+
+            if (requests.length === 0) {
+                document.getElementById('requestsTable').innerHTML = `
+                    <tr><td colspan="6" class="text-center">لا توجد طلبات</td></tr>
+                `;
+                return;
+            }
+
+            document.getElementById('requestsTable').innerHTML = requests.map(r => `
+                <tr>
+                    <td><strong>${r.user_name}</strong><br><small style="color: var(--gray-500);">${r.user_email}</small></td>
+                    <td>${r.service_type}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${(r.details || '').substring(0, 50)}...</td>
+                    <td>${new Date(r.created_at).toLocaleDateString('ar')}</td>
+                    <td><span class="status-badge ${statusClasses[r.status] || 'status-pending'}">${statusLabels[r.status] || r.status}</span></td>
+                    <td>
+                        <button class="action-btn" title="عرض التفاصيل" onclick='viewRequestDetails(${JSON.stringify(r).replace(/'/g, "\\'")})'><i class="fas fa-eye"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter requests
+        function filterRequests() {
+            const status = document.getElementById('requestStatusFilter').value;
+            if (status === 'all') {
+                renderRequests(allRequests);
+            } else {
+                renderRequests(allRequests.filter(r => r.status === status));
+            }
+        }
+
+        // View request details
+        function viewRequestDetails(request) {
+            document.getElementById('currentRequestId').value = request.id;
+            document.getElementById('requestDetailsContent').innerHTML = `
+                <p><strong>العميل:</strong> ${request.user_name}</p>
+                <p><strong>البريد:</strong> ${request.user_email}</p>
+                <p><strong>نوع الخدمة:</strong> ${request.service_type}</p>
+                <p><strong>التاريخ:</strong> ${new Date(request.created_at).toLocaleString('ar')}</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--gray-200);">
+                <p><strong>التفاصيل:</strong></p>
+                <div style="background: var(--gray-50); padding: 1rem; border-radius: var(--radius-md); margin-top: 0.5rem;">
+                    ${(request.details || 'لا توجد تفاصيل').replace(/\n/g, '<br>')}
+                </div>
+            `;
+            document.getElementById('requestDetailsModal').classList.add('active');
+        }
+
+        // Change request status
+        async function changeRequestStatus(newStatus) {
+            const requestId = document.getElementById('currentRequestId').value;
+            if (!requestId) return;
+
+            try {
+                const response = await fetch('api/update_request_status.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: requestId, status: newStatus })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showToast('تم تحديث حالة الطلب بنجاح!');
+                    closeModal('requestDetailsModal');
+                    loadServiceRequests();
+                } else {
+                    showToast(result.message || 'فشل تحديث الحالة', true);
+                }
+            } catch (e) {
+                showToast('حدث خطأ في الاتصال', true);
+            }
+        }
+
+        // Save settings
+        function saveSettings() {
+            showToast('تم حفظ الإعدادات بنجاح!');
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('sila_user');
+            localStorage.removeItem('sila_token');
+            window.location.href = 'login.html';
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

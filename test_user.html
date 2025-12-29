@@ -1,0 +1,173 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;اختبار المستخدم في قاعدة البيانات&lt;/title&gt;
+&lt;style&gt;
+body {
+font-family: Arial, sans-serif;
+max-width: 900px;
+margin: 50px auto;
+padding: 20px;
+background: #f5f5f5;
+}
+.container {
+background: white;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+h1 {
+color: #333;
+border-bottom: 2px solid #4CAF50;
+padding-bottom: 10px;
+}
+.status {
+padding: 15px;
+margin: 15px 0;
+border-radius: 5px;
+}
+.success {
+background: #d4edda;
+border-left: 4px solid #28a745;
+color: #155724;
+}
+.error {
+background: #f8d7da;
+border-left: 4px solid #dc3545;
+color: #721c24;
+}
+.info {
+background: #d1ecf1;
+border-left: 4px solid #17a2b8;
+color: #0c5460;
+}
+pre {
+background: #f4f4f4;
+padding: 15px;
+border-radius: 5px;
+overflow-x: auto;
+}
+button {
+background: #4CAF50;
+color: white;
+padding: 12px 30px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+}
+button:hover {
+background: #45a049;
+}
+.test-password {
+margin: 10px 0;
+padding: 10px;
+background: #f9f9f9;
+border-radius: 3px;
+}
+.match { color: #28a745; font-weight: bold; }
+.nomatch { color: #dc3545; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+&lt;h1&gt;اختبار المستخدم: test@sila-platform.com&lt;/h1&gt;
+
+&lt;button onclick="checkUser()"&gt;فحص المستخدم في قاعدة البيانات&lt;/button&gt;
+
+&lt;div id="results"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const SUPABASE_URL = 'https://ufvgtirlgfzpgdardjiw.supabase.co';
+const SUPABASE_KEY =
+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmdmd0aXJsZ2Z6cGdkYXJkaml3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ3MDk4NzQsImV4cCI6MjA4MDI4NTg3NH0.T186ayanWAaI_Kw90TKi1dH6Yy0SPRO8uLGwg5D8a9U';
+
+async function checkUser() {
+const resultsDiv = document.getElementById('results');
+resultsDiv.innerHTML = '&lt;div class="status info"&gt;جاري الاتصال بقاعدة البيانات...&lt;/div&gt;';
+
+try {
+// Check for specific user
+const email = 'test@sila-platform.com';
+const userResponse = await fetch(
+`${SUPABASE_URL}/rest/v1/users?select=*&amp;email=eq.${encodeURIComponent(email)}`,
+{
+headers: {
+'apikey': SUPABASE_KEY,
+'Authorization': `Bearer ${SUPABASE_KEY}`,
+'Content-Type': 'application/json'
+}
+}
+);
+
+const userData = await userResponse.json();
+
+let html = '';
+
+if (userData &amp;&amp; userData.length &gt; 0) {
+const user = userData[0];
+html += `&lt;div class="status success"&gt;
+&lt;h2&gt;✓ تم العثور على المستخدم!&lt;/h2&gt;
+&lt;/div&gt;`;
+
+html += `&lt;h3&gt;تفاصيل المستخدم:&lt;/h3&gt;`;
+html += `&lt;pre&gt;${JSON.stringify({
+id: user.id,
+name: user.name,
+email: user.email,
+phone: user.phone,
+company: user.company,
+membership_type: user.membership_type,
+membership_status: user.membership_status,
+created_at: user.created_at
+}, null, 2)}&lt;/pre&gt;`;
+
+html += `&lt;div class="status info"&gt;
+&lt;h3&gt;معلومات كلمة المرور:&lt;/h3&gt;
+&lt;p&gt;كلمة المرور مشفرة (hash): ${user.password ? user.password.substring(0, 40) + '...' : 'غير موجودة'}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ملاحظة:&lt;/strong&gt; لا يمكن فك تشفير كلمة المرور. يجب معرفة كلمة المرور الأصلية للمستخدم أو
+إعادة تعيينها.&lt;/p&gt;
+&lt;/div&gt;`;
+} else {
+html += `&lt;div class="status error"&gt;
+&lt;h2&gt;✗ المستخدم غير موجود!&lt;/h2&gt;
+&lt;p&gt;البريد الإلكتروني test@sila-platform.com غير موجود في قاعدة البيانات.&lt;/p&gt;
+&lt;/div&gt;`;
+}
+
+// Get all users
+const allUsersResponse = await fetch(
+`${SUPABASE_URL}/rest/v1/users?select=id,email,name,membership_status`,
+{
+headers: {
+'apikey': SUPABASE_KEY,
+'Authorization': `Bearer ${SUPABASE_KEY}`,
+'Content-Type': 'application/json'
+}
+}
+);
+
+const allUsers = await allUsersResponse.json();
+
+html += `&lt;hr&gt;&lt;h3&gt;جميع المستخدمين في قاعدة البيانات (${allUsers.length}):&lt;/h3&gt;`;
+html += `&lt;pre&gt;${JSON.stringify(allUsers, null, 2)}&lt;/pre&gt;`;
+
+resultsDiv.innerHTML = html;
+
+} catch (error) {
+resultsDiv.innerHTML = `&lt;div class="status error"&gt;
+&lt;h2&gt;خطأ في الاتصال!&lt;/h2&gt;
+&lt;p&gt;${error.message}&lt;/p&gt;
+&lt;pre&gt;${error.stack}&lt;/pre&gt;
+&lt;/div&gt;`;
+}
+}
+
+// Auto-run on page load
+window.addEventListener('load', checkUser);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;

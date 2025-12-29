@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب خدمة جديدة | صِلَة – SILA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <style>
+        .request-container {
+            padding: var(--spacing-2xl) 0;
+            background: var(--gray-50);
+            min-height: calc(100vh - 200px);
+        }
+
+        .request-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .request-header h1 {
+            font-size: 2.5rem;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .request-header p {
+            color: var(--gray-600);
+            font-size: 1.125rem;
+        }
+
+        .services-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .service-option {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+        }
+
+        .service-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-option.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(217, 4, 41, 0.05), rgba(251, 133, 0, 0.05));
+        }
+
+        .service-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .service-option img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-option h3 {
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .service-option p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .request-form {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .selected-services {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .selected-services h4 {
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .selected-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .selected-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .selected-tag .remove {
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .selected-tag .remove:hover {
+            opacity: 1;
+        }
+
+        .no-selection {
+            color: var(--gray-500);
+            font-style: italic;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--gray-600);
+            text-decoration: none;
+            margin-bottom: var(--spacing-lg);
+            transition: color var(--transition-fast);
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #059669;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            display: none;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration:none;">
+                        <h1>
+                            <img src="assets/images/logo.jpg" alt="SILA Logo" class="nav-logo-img"
+                                style="height: 40px; vertical-align: middle; margin-left: 10px;">
+                            صِلَة<span class="logo-en">SILA</span>
+                        </h1>
+                    </a>
+                </div>
+                <div class="nav-actions">
+                    <span id="userBadge" style="display:none;" class="btn btn-outline btn-sm">
+                        <i class="fas fa-user"></i>
+                        <span id="navUserName"></span>
+                    </span>
+                    <a href="dashboard.html" id="dashboardLink" style="display:none;" class="btn btn-primary btn-sm">
+                        <i class="fas fa-tachometer-alt"></i>
+                        لوحة التحكم
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="request-container">
+        <div class="container">
+            <a href="dashboard.html" class="back-link">
+                <i class="fas fa-arrow-right"></i>
+                العودة للوحة التحكم
+            </a>
+
+            <div class="request-header">
+                <h1><i class="fas fa-plus-circle"></i> طلب خدمة جديدة</h1>
+                <p>اختر الخدمات التي تحتاجها وأضف تفاصيل طلبك</p>
+            </div>
+
+            <!-- Services Selection -->
+            <div class="services-selection">
+                <div class="service-option" data-service="social" data-name="إدارة حسابات التواصل الاجتماعي">
+                    <img src="assets/images/service-social.png" alt="التواصل الاجتماعي">
+                    <h3>إدارة حسابات التواصل الاجتماعي</h3>
+                    <p>نبني لك حضوراً قوياً على جميع منصات التواصل</p>
+                </div>
+
+                <div class="service-option" data-service="content" data-name="إنتاج محتوى بصري ومرئي">
+                    <img src="assets/images/service-video.png" alt="إنتاج محتوى">
+                    <h3>إنتاج محتوى بصري ومرئي</h3>
+                    <p>محتوى إبداعي يجذب الأنظار ويحقق التفاعل</p>
+                </div>
+
+                <div class="service-option" data-service="writing" data-name="كتابة محتوى إعلامي وتسويقي">
+                    <img src="assets/images/service-writing.png" alt="كتابة محتوى">
+                    <h3>كتابة محتوى إعلامي وتسويقي</h3>
+                    <p>نصوص احترافية تعبر عن هويتك بقوة</p>
+                </div>
+
+                <div class="service-option" data-service="consulting" data-name="استشارات علاقات عامة">
+                    <img src="assets/images/service-consulting.png" alt="استشارات">
+                    <h3>استشارات علاقات عامة</h3>
+                    <p>نصائح استراتيجية لتحسين صورة مؤسستك</p>
+                </div>
+
+                <div class="service-option" data-service="events" data-name="تغطية إعلامية للفعاليات">
+                    <img src="assets/images/service-events.png" alt="تغطية إعلامية">
+                    <h3>تغطية إعلامية للفعاليات</h3>
+                    <p>نوثق فعالياتك بأعلى جودة احترافية</p>
+                </div>
+
+                <div class="service-option" data-service="training" data-name="دورات وورشات تدريبية">
+                    <img src="assets/images/service-training.png" alt="تدريب">
+                    <h3>دورات وورشات تدريبية</h3>
+                    <p>نطور مهارات فريقك في التواصل والإعلام</p>
+                </div>
+            </div>
+
+            <!-- Request Form -->
+            <div class="request-form">
+                <h2 class="form-title"><i class="fas fa-file-alt"></i> تفاصيل الطلب</h2>
+
+                <div class="selected-services">
+                    <h4>الخدمات المختارة:</h4>
+                    <div class="selected-list" id="selectedList">
+                        <span class="no-selection">لم يتم اختيار أي خدمة بعد</span>
+                    </div>
+                </div>
+
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label>عنوان المشروع / الطلب</label>
+                        <input type="text" name="title" placeholder="مثال: إدارة حسابات شركة XYZ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>وصف تفصيلي للطلب</label>
+                        <textarea name="description" rows="5" placeholder="اشرح بالتفصيل ما تحتاجه..."
+                            required></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                        <div class="form-group">
+                            <label>الميزانية التقريبية</label>
+                            <select name="budget">
+                                <option value="">اختر الميزانية</option>
+                                <option value="low">أقل من 5,000 د.ج</option>
+                                <option value="medium">5,000 - 20,000 د.ج</option>
+                                <option value="high">20,000 - 50,000 د.ج</option>
+                                <option value="enterprise">أكثر من 50,000 د.ج</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>المدة المتوقعة</label>
+                            <select name="timeline">
+                                <option value="">اختر المدة</option>
+                                <option value="urgent">عاجل (أقل من أسبوع)</option>
+                                <option value="short">قصيرة (1-2 أسبوع)</option>
+                                <option value="medium">متوسطة (شهر)</option>
+                                <option value="long">طويلة (أكثر من شهر)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات إضافية (اختياري)</label>
+                        <textarea name="notes" rows="3" placeholder="أي ملاحظات أو متطلبات خاصة..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الطلب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="padding: var(--spacing-lg) 0; background: var(--gray-900);">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p style="color: var(--gray-400);">© 2024 صِلَة – SILA. جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/i18n.js"></script>
+    <script>
+        let selectedServices = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in
+            const userStr = localStorage.getItem('sila_user');
+            const token = localStorage.getItem('sila_token');
+
+            if (!userStr || !token) {
+                // Not logged in - redirect to register with message
+                sessionStorage.setItem('redirect_after_login', 'request-service.html');
+                window.location.href = 'register.html?from=service';
+                return;
+            }
+
+            const user = JSON.parse(userStr);
+
+            // Show user info
+            document.getElementById('userBadge').style.display = 'inline-flex';
+            document.getElementById('navUserName').textContent = user.name;
+            document.getElementById('dashboardLink').style.display = 'inline-flex';
+
+            // Check URL for pre-selected service
+            const urlParams = new URLSearchParams(window.location.search);
+            const preService = urlParams.get('service');
+            if (preService) {
+                const option = document.querySelector(`[data-service="${preService}"]`);
+                if (option) {
+                    toggleService(option);
+                }
+            }
+        });
+
+        // Service selection
+        document.querySelectorAll('.service-option').forEach(option => {
+            option.addEventListener('click', () => toggleService(option));
+        });
+
+        function toggleService(option) {
+            const service = option.dataset.service;
+            const name = option.dataset.name;
+
+            if (option.classList.contains('selected')) {
+                option.classList.remove('selected');
+                selectedServices = selectedServices.filter(s => s.id !== service);
+            } else {
+                option.classList.add('selected');
+                selectedServices.push({ id: service, name: name });
+            }
+
+            updateSelectedList();
+        }
+
+        function updateSelectedList() {
+            const list = document.getElementById('selectedList');
+
+            if (selectedServices.length === 0) {
+                list.innerHTML = '<span class="no-selection">لم يتم اختيار أي خدمة بعد</span>';
+            } else {
+                list.innerHTML = selectedServices.map(s => `
+                    <span class="selected-tag">
+                        ${s.name}
+                        <span class="remove" onclick="removeService('${s.id}')">&times;</span>
+                    </span>
+                `).join('');
+            }
+        }
+
+        function removeService(serviceId) {
+            const option = document.querySelector(`[data-service="${serviceId}"]`);
+            if (option) {
+                option.classList.remove('selected');
+            }
+            selectedServices = selectedServices.filter(s => s.id !== serviceId);
+            updateSelectedList();
+        }
+
+        // Form submission
+        document.getElementById('requestForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (selectedServices.length === 0) {
+                showToast('يرجى اختيار خدمة واحدة على الأقل', true);
+                return;
+            }
+
+            const formData = new FormData(e.target);
+            const userStr = localStorage.getItem('sila_user');
+
+            if (!userStr) {
+                showToast('يرجى تسجيل الدخول أولاً', true);
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(userStr);
+
+            // Validate user has ID
+            if (!user.id) {
+                console.error('User ID not found:', user);
+                showToast('خطأ في بيانات المستخدم، يرجى إعادة تسجيل الدخول', true);
+                return;
+            }
+
+            const requestData = {
+                user_id: user.id,
+                user_name: user.name,
+                user_email: user.email,
+                services: selectedServices.map(s => s.id),
+                services_names: selectedServices.map(s => s.name),
+                title: formData.get('title'),
+                description: formData.get('description'),
+                budget: formData.get('budget'),
+                timeline: formData.get('timeline'),
+                notes: formData.get('notes')
+            };
+
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+            submitBtn.disabled = true;
+
+            try {
+                console.log('Sending request:', requestData);
+
+                const response = await fetch('api/create_service_request.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+
+                const responseText = await response.text();
+                console.log('Response:', responseText);
+
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('JSON Parse Error:', parseError, responseText);
+                    showToast('خطأ في استجابة الخادم', true);
+                    return;
+                }
+
+                if (result.success) {
+                    showToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    console.error('API Error:', result);
+                    showToast(result.message || 'حدث خطأ، يرجى المحاولة مرة أخرى', true);
+                }
+            } catch (error) {
+                console.error('Network Error:', error);
+                showToast('حدث خطأ في الاتصال بالخادم', true);
+            } finally {
+                // Restore button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show' + (isError ? ' error' : '');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+    </script>
+</body>
+
+</html>

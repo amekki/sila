@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="صِلَة – حضور رقمي قوي، محتوى محترف، وسمعة لا تُنسى">
+    <meta name="keywords" content="علاقات عامة، تسويق رقمي، محتوى، سوشيال ميديا">
+    <title>صِلَة – SILA | منصة العلاقات العامة الرقمية</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+
+    <script>
+        // Auto-redirect if already logged in
+        (function () {
+            try {
+                const user = localStorage.getItem('sila_user');
+                const token = localStorage.getItem('sila_token');
+                if (user && token) {
+                    // Start redirect immediately to avoid flash
+                    // window.location.href = 'dashboard.html';
+                    console.log('User already logged in, you can click Dashboard');
+                }
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <!-- Language Switcher Bar -->
+    <div class="language-bar">
+        <div class="container">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ar">العربية</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+            <div class="top-contact">
+                <a href="mailto:info@sila-platform.com">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@sila-platform.com</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>
+                        <img src="assets/images/logo.jpg" alt="SILA Logo" class="nav-logo-img"
+                            style="height: 40px; vertical-align: middle; margin-left: 10px;">
+                        صِلَة<span class="logo-en">SILA</span>
+                    </h1>
+                </div>
+
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link active" data-i18n="nav.home">الرئيسية</a>
+                    <a href="about.html" class="nav-link" data-i18n="nav.about">حول صِلَة</a>
+                    <a href="who-we-are.html" class="nav-link" data-i18n="nav.whoWeAre">من نحن</a>
+                    <a href="services.html" class="nav-link" data-i18n="nav.services">ماذا نقدم</a>
+                    <a href="packages.html" class="nav-link" data-i18n="nav.packages">الباقات</a>
+                    <a href="contact.html" class="nav-link" data-i18n="nav.contact">اتصل بنا</a>
+                </div>
+
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-outline" data-i18n="nav.login">تسجيل الدخول</a>
+                    <a href="register.html" class="btn btn-primary" data-i18n="nav.register">التسجيل</a>
+                    <div class="header-qr-container">
+                        <img src="assets/images/qr_code.png" alt="Download App" class="header-qr-img">
+                        <span class="header-qr-text">حمل التطبيق</span>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="gradient-overlay"></div>
+            <div class="animated-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="hero.title">
+                    حضور رقمي قوي<br>
+                    محتوى محترف<br>
+                    وسمعة لا تُنسى
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">
+                    منصتك المتكاملة للعلاقات العامة والتواصل الرقمي
+                </p>
+                <h2 style="font-size: 2.5rem; font-weight: 900; margin-top: 2rem; margin-bottom: 1rem; animation: fadeInUp 1s ease-out 0.4s both;"
+                    data-i18n="cta.title">جاهز لبناء حضورك الرقمي؟</h2>
+                <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.95; animation: fadeInUp 1s ease-out 0.6s both;"
+                    data-i18n="cta.subtitle">انضم إلى مئات العملاء الذين وثقوا بنا</p>
+                <div class="hero-buttons" style="animation: fadeInUp 1s ease-out 0.8s both;">
+                    <a href="packages.html" class="btn btn-secondary btn-lg" data-i18n="hero.tryFree">
+                        <i class="fas fa-gift"></i>
+                        جرّب مجاناً
+                    </a>
+                    <a href="contact.html" class="btn btn-outline-white btn-lg" data-i18n="cta.contact">
+                        <i class="fas fa-phone"></i>
+                        تواصل معنا
+                    </a>
+                    <a href="register.html" class="btn btn-white btn-lg" data-i18n="cta.register">
+                        <i class="fas fa-user-plus"></i>
+                        سجّل الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+
+
+    <!-- Services Preview Section -->
+    <section class="services-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="servicesPreview.title">خدماتنا المميزة</h2>
+                <p class="section-subtitle" data-i18n="servicesPreview.subtitle">
+                    نقدم لك مجموعة متكاملة من الخدمات الاحترافية
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-social.png" alt="إدارة حسابات التواصل الاجتماعي">
+                    </div>
+                    <h3 data-i18n="services.social.title">إدارة حسابات التواصل الاجتماعي</h3>
+                    <p data-i18n="services.social.desc">نبني لك حضوراً قوياً على جميع منصات التواصل</p>
+                    <a href="services.html#social" class="service-link" data-i18n="common.learnMore">اعرف المزيد</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-video.png" alt="إنتاج محتوى بصري ومرئي">
+                    </div>
+                    <h3 data-i18n="services.content.title">إنتاج محتوى بصري ومرئي</h3>
+                    <p data-i18n="services.content.desc">محتوى إبداعي يجذب الأنظار ويحقق التفاعل</p>
+                    <a href="services.html#content" class="service-link" data-i18n="common.learnMore">اعرف المزيد</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-writing.png" alt="كتابة محتوى إعلامي وتسويقي">
+                    </div>
+                    <h3 data-i18n="services.writing.title">كتابة محتوى إعلامي وتسويقي</h3>
+                    <p data-i18n="services.writing.desc">نصوص احترافية تعبر عن هويتك بقوة</p>
+                    <a href="services.html#writing" class="service-link" data-i18n="common.learnMore">اعرف المزيد</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-consulting.png" alt="استشارات علاقات عامة">
+                    </div>
+                    <h3 data-i18n="services.consulting.title">استشارات علاقات عامة</h3>
+                    <p data-i18n="services.consulting.desc">نصائح استراتيجية لتحسين صورة مؤسستك</p>
+                    <a href="services.html#consulting" class="service-link" data-i18n="common.learnMore">اعرف المزيد</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-events.png" alt="تغطية إعلامية للفعاليات">
+                    </div>
+                    <h3 data-i18n="services.events.title">تغطية إعلامية للفعاليات</h3>
+                    <p data-i18n="services.events.desc">نوثق فعالياتك بأعلى جودة احترافية</p>
+                    <a href="services.html#events" class="service-link" data-i18n="common.learnMore">اعرف المزيد</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-training.png" alt="دورات وورشات تدريبية">
+                    </div>
+                    <h3 data-i18n="services.training.title">دورات وورشات تدريبية</h3>
+                    <p data-i18n="services.training.desc">نطور مهارات فريقك في التواصل والإعلام</p>
+                    <a href="services.html#training" class="service-link" data-i18n="common.learnMore">اعرف المزيد</a>
+                </div>
+            </div>
+
+            <div class="section-cta">
+                <a href="services.html" class="btn btn-primary btn-lg" data-i18n="common.viewAll">
+                    عرض جميع الخدمات
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h3>صِلَة<span>SILA</span></h3>
+                        <p data-i18n="footer.tagline">منصتك المتكاملة للعلاقات العامة والتواصل الرقمي</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer.quickLinks">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="about.html" data-i18n="nav.about">حول صِلَة</a></li>
+                        <li><a href="who-we-are.html" data-i18n="nav.whoWeAre">من نحن</a></li>
+                        <li><a href="services.html" data-i18n="nav.services">خدماتنا</a></li>
+                        <li><a href="packages.html" data-i18n="nav.packages">الباقات</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer.services">خدماتنا</h4>
+                    <ul>
+                        <li><a href="services.html#social" data-i18n="services.social.title">إدارة السوشيال ميديا</a>
+                        </li>
+                        <li><a href="services.html#content" data-i18n="services.content.title">إنتاج المحتوى</a></li>
+                        <li><a href="services.html#consulting" data-i18n="services.consulting.title">الاستشارات</a></li>
+                        <li><a href="services.html#training" data-i18n="services.training.title">التدريب</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer.contact">تواصل معنا</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@sila-platform.com">info@sila-platform.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+213 XX XXX XXXX</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-i18n="footer.location">النعامة، الجزائر</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2024 صِلَة – SILA. جميع الحقوق محفوظة</p>
+                <div class="footer-lang">
+                    <button class="lang-btn-footer active" data-lang="ar">العربية</button>
+                    <button class="lang-btn-footer" data-lang="en">English</button>
+                    <button class="lang-btn-footer" data-lang="fr">Français</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <button class="chatbot-toggler">
+        <span class="material-symbols-outlined"><i class="fas fa-comment-alt"></i></span>
+        <span class="material-symbols-outlined"><i class="fas fa-times"></i></span>
+    </button>
+    <div class="chatbot">
+        <header>
+            <h2>المساعد الذكي</h2>
+            <span class="close-btn material-symbols-outlined"><i class="fas fa-times"></i></span>
+        </header>
+        <ul class="chatbox">
+            <li class="chat incoming">
+                <span class="material-symbols-outlined"><i class="fas fa-robot"></i></span>
+                <p>مرحباً 👋<br>كيف يمكنني مساعدتك اليوم؟</p>
+            </li>
+        </ul>
+        <div class="chat-input">
+            <textarea placeholder="اكتب رسالتك هنا..." spellcheck="false" required></textarea>
+            <span id="send-btn" class="material-symbols-outlined"><i class="fas fa-paper-plane"></i></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/widget.js"></script>
+    </script>
+</body>
+
+</html>

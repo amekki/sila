@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الدعم | صِلَة – SILA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <style>
+        .dashboard-container {
+            padding: var(--spacing-2xl) 0;
+            background: var(--gray-50);
+            min-height: calc(100vh - 400px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .user-welcome h2 {
+            font-size: 1.75rem;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .user-welcome span {
+            color: var(--primary-color);
+        }
+
+        .user-welcome p {
+            color: var(--gray-600);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        /* Sidebar Card */
+        .profile-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            height: fit-content;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .profile-email {
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .membership-badge {
+            background: var(--secondary-light);
+            color: var(--secondary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-block;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .dashboard-menu {
+            list-style: none;
+            text-align: right;
+            border-top: 1px solid var(--gray-200);
+            padding-top: var(--spacing-md);
+        }
+
+        .dashboard-menu li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .dashboard-menu a {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: 0.75rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .dashboard-menu a:hover,
+        .dashboard-menu a.active {
+            background: var(--gray-100);
+            color: var(--primary-color);
+        }
+
+        .dashboard-menu a i {
+            width: 20px;
+        }
+
+        .logout-btn {
+            color: var(--error) !important;
+        }
+
+        .logout-btn:hover {
+            background: #fee2e2 !important;
+        }
+
+        /* Main Content */
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .stat-box {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .stat-box-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-box.blue .stat-box-icon {
+            background: #e0e7ff;
+            color: var(--primary-color);
+        }
+
+        .stat-box.gold .stat-box-icon {
+            background: #fef3c7;
+            color: var(--secondary-dark);
+        }
+
+        .stat-box.green .stat-box-icon {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .stat-box-info h3 {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            line-height: 1;
+        }
+
+        .stat-box-info p {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+
+        .content-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--gray-100);
+            padding-bottom: var(--spacing-md);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        /* Table Styles */
+        .requests-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--spacing-md);
+        }
+
+        .requests-table th,
+        .requests-table td {
+            padding: var(--spacing-md);
+            text-align: right;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .requests-table th {
+            font-weight: 600;
+            color: var(--gray-600);
+            background: var(--gray-50);
+            font-size: 0.875rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .status-in_progress {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .status-completed {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .status-cancelled {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                text-align: right;
+                gap: var(--spacing-md);
+            }
+
+            .profile-avatar {
+                margin: 0;
+                width: 70px;
+                height: 70px;
+                font-size: 1.75rem;
+            }
+
+            .dashboard-menu {
+                width: 100%;
+                border-top: none;
+                margin-top: var(--spacing-md);
+                border-top: 1px solid var(--gray-200);
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar (Simplified) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration:none;">
+                        <h1>صِلَة<span class="logo-en">SILA</span></h1>
+                    </a>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline btn-sm" onclick="window.SILA.logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button>
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-welcome">
+                    <h2>مرحباً، <span id="userName">زائر</span></h2>
+                    <p data-i18n="dashboard.welcome">أهلاً بك في لوحة تحكم صِلَة</p>
+                </div>
+                <div class="header-actions">
+                    <a href="request-service.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        <span data-i18n="dashboard.actions.newService">طلب خدمة جديدة</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="profile-card">
+                    <div class="profile-avatar" id="userAvatar">U</div>
+                    <div class="profile-name" id="profileName">...</div>
+                    <div class="profile-email" id="profileEmail">...</div>
+                    <div class="membership-badge" id="membershipType">عضو مجاني</div>
+
+                    <ul class="dashboard-menu">
+                        <li>
+                            <a href="#" class="active">
+                                <i class="fas fa-home"></i>
+                                <span>الرئيسية</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-box-open"></i>
+                                <span>خدماتي</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="packages.html">
+                                <i class="fas fa-crown"></i>
+                                <span data-i18n="dashboard.actions.upgrade">ترقية العضوية</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-cog"></i>
+                                <span data-i18n="dashboard.actions.updateInfo">إعدادات الحساب</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="window.SILA.logout()" class="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span data-i18n="dashboard.actions.logout">تسجيل الخروج</span>
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Content -->
+                <main class="dashboard-content">
+                    <!-- Stats -->
+                    <div class="stats-overview">
+                        <div class="stat-box blue">
+                            <div class="stat-box-icon"><i class="fas fa-clipboard-list"></i></div>
+                            <div class="stat-box-info">
+                                <h3>0</h3>
+                                <p data-i18n="dashboard.stats.services">الخدمات المحجوزة</p>
+                            </div>
+                        </div>
+                        <div class="stat-box gold">
+                            <div class="stat-box-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="stat-box-info">
+                                <h3>0</h3>
+                                <p data-i18n="dashboard.stats.messages">الرسائل</p>
+                            </div>
+                        </div>
+                        <div class="stat-box green">
+                            <div class="stat-box-icon"><i class="fas fa-calendar-day"></i></div>
+                            <div class="stat-box-info">
+                                <h3>30</h3>
+                                <p data-i18n="dashboard.stats.days">أيام متبقية</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3 class="card-title" data-i18n="dashboard.services">الخدمات المطلوبة</h3>
+                            <a href="services.html" class="btn btn-outline btn-sm">عرض الكل</a>
+                        </div>
+                        <div id="requestsContent">
+                            <table class="requests-table" style="display: none;">
+                                <thead>
+                                    <tr>
+                                        <th>نوع الخدمة</th>
+                                        <th>التاريخ</th>
+                                        <th>الحالة</th>
+                                        <th>التفاصيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Requests will be loaded here -->
+                                </tbody>
+                            </table>
+
+                            <div id="emptyRequests" class="empty-state text-center"
+                                style="padding: 2rem; display: none;">
+                                <i class="fas fa-inbox"
+                                    style="font-size: 3rem; color: var(--gray-300); margin-bottom: 1rem;"></i>
+                                <p data-i18n="dashboard.noServices">لم تطلب أي خدمات بعد</p>
+                                <a href="services.html" class="btn btn-primary mt-3">تصفح الخدمات</a>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = window.SILA.checkAuth();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Populate user data
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+
+            // Map membership types to Arabic
+            const types = {
+                'free': 'عضو مجاني',
+                'basic': 'باقة أساسية',
+                'pro': 'باقة احترافية',
+                'enterprise': 'باقة مؤسسية',
+                'admin': 'مدير النظام'
+            };
+            document.getElementById('membershipType').textContent = types[user.membership_type] || user.membership_type;
+
+            // Load User Requests
+            try {
+                const response = await fetch(`api/get_user_requests.php?user_id=${user.id}`);
+                const result = await response.json();
+
+                if (result.success && result.data && result.data.length > 0) {
+                    const requests = result.data;
+                    const table = document.querySelector('.requests-table');
+                    const tbody = document.getElementById('requestsTableBody');
+                    const emptyState = document.getElementById('emptyRequests');
+
+                    const statusLabels = {
+                        'pending': 'قيد الانتظار',
+                        'in_progress': 'قيد التنفيذ',
+                        'completed': 'مكتمل',
+                        'cancelled': 'ملغي'
+                    };
+                    const statusClasses = {
+                        'pending': 'status-pending',
+                        'in_progress': 'status-in_progress',
+                        'completed': 'status-completed',
+                        'cancelled': 'status-cancelled'
+                    };
+
+                    tbody.innerHTML = requests.map(r => `
+                        <tr>
+                            <td><strong>${r.service_type}</strong></td>
+                            <td>${new Date(r.created_at).toLocaleDateString('ar')}</td>
+                            <td><span class="status-badge ${statusClasses[r.status] || 'status-pending'}">${statusLabels[r.status] || r.status}</span></td>
+                            <td><button class="btn btn-sm btn-outline" style="padding: 2px 8px; font-size: 0.7rem;" onclick='alert("${(r.details || '').replace(/\n/g, '\\n').replace(/"/g, '\\"')}")'>عرض</button></td>
+                        </tr>
+                    `).join('');
+
+                    table.style.display = 'table';
+                    emptyState.style.display = 'none';
+
+                    // Update stats (example)
+                    document.querySelector('.stat-box.blue h3').textContent = requests.length;
+                    document.querySelector('.stat-box.gold h3').textContent = '0'; // Messages count can be fetched similarly
+                } else {
+                    document.getElementById('emptyRequests').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error fetching requests:', error);
+                document.getElementById('emptyRequests').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

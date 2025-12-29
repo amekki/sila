@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تواصل مع فريق صِلَة للاستفسارات والخدمات">
+    <title>اتصل بنا | صِلَة – SILA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+    <!-- Include Navigation (Usually would be a PHP include or JS component, here hardcoded for simplicity as requested static HTML approach) -->
+    <!-- ... Copied nav structure from index.html ... -->
+    <div class="language-bar">
+        <div class="container">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ar">العربية</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+            <div class="top-contact">
+                <a href="mailto:info@sila-platform.com"><i class="fas fa-envelope"></i> info@sila-platform.com</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>صِلَة<span class="logo-en">SILA</span></h1>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a>
+                    <a href="about.html" class="nav-link" data-i18n="nav.about">حول صِلَة</a>
+                    <a href="who-we-are.html" class="nav-link" data-i18n="nav.whoWeAre">من نحن</a>
+                    <a href="services.html" class="nav-link" data-i18n="nav.services">ماذا نقدم</a>
+                    <a href="packages.html" class="nav-link" data-i18n="nav.packages">الباقات</a>
+                    <a href="contact.html" class="nav-link active" data-i18n="nav.contact">اتصل بنا</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-outline" data-i18n="nav.login">تسجيل الدخول</a>
+                    <a href="register.html" class="btn btn-primary" data-i18n="nav.register">التسجيل</a>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header"
+        style="background: var(--gradient-hero); padding: 80px 0; color: white; text-align: center;">
+        <div class="container">
+            <h1 data-i18n="contact.title" style="font-size: 2.5rem; margin-bottom: 1rem;">اتصل بنا</h1>
+            <p data-i18n="contact.subtitle" style="font-size: 1.2rem; opacity: 0.9;">نحن هنا للإجابة على استفساراتك</p>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact-section" style="padding: var(--spacing-2xl) 0;">
+        <div class="container">
+            <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-2xl);">
+                <!-- Contact Info -->
+                <div class="contact-info-wrapper">
+                    <div class="info-card" style="margin-bottom: var(--spacing-xl);">
+                        <div class="info-item"
+                            style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                            <div class="icon-box"
+                                style="width: 50px; height: 50px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-size: 1.25rem;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 5px;">موقعنا</h3>
+                                <p class="text-gray" data-i18n="footer.location">النعامة، الجزائر</p>
+                            </div>
+                        </div>
+                        <div class="info-item"
+                            style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                            <div class="icon-box"
+                                style="width: 50px; height: 50px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-size: 1.25rem;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 5px;">البريد الإلكتروني</h3>
+                                <p class="text-gray">info@sila-platform.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item" style="display: flex; gap: var(--spacing-md);">
+                            <div class="icon-box"
+                                style="width: 50px; height: 50px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-size: 1.25rem;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 5px;">الهاتف</h3>
+                                <p class="text-gray">+213 661 123 456</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-wrapper"
+                        style="background: var(--white); padding: var(--spacing-xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);">
+                        <form id="contactForm">
+                            <div class="form-group" style="margin-bottom: var(--spacing-md);">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;"
+                                    data-i18n="contact.name">الاسم الكامل</label>
+                                <input type="text" name="name" class="form-control" placeholder="الاسم الكامل" required
+                                    style="width: 100%; padding: 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                                <div class="form-group" style="margin-bottom: var(--spacing-md);">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600;"
+                                        data-i18n="contact.email">البريد الإلكتروني</label>
+                                    <input type="email" name="email" class="form-control"
+                                        placeholder="example@email.com" required
+                                        style="width: 100%; padding: 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                                </div>
+                                <div class="form-group" style="margin-bottom: var(--spacing-md);">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600;"
+                                        data-i18n="contact.phone">رقم الهاتف</label>
+                                    <input type="tel" name="phone" class="form-control" placeholder="05xxxxxxxx"
+                                        style="width: 100%; padding: 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: var(--spacing-md);">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;"
+                                    data-i18n="contact.service">الخدمة المطلوبة</label>
+                                <select name="service" class="form-control"
+                                    style="width: 100%; padding: 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                                    <option value="" data-i18n="contact.selectService">اختر الخدمة</option>
+                                    <option value="social" data-i18n="services.social.title">إدارة حسابات التواصل
+                                    </option>
+                                    <option value="content" data-i18n="services.content.title">إنتاج محتوى</option>
+                                    <option value="writing" data-i18n="services.writing.title">كتابة محتوى</option>
+                                    <option value="consulting" data-i18n="services.consulting.title">استشارات</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;"
+                                    data-i18n="contact.message">رسالتك</label>
+                                <textarea name="message" rows="5" class="form-control" placeholder="اكتب رسالتك هنا..."
+                                    required
+                                    style="width: 100%; padding: 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                                <span data-i18n="contact.send">إرسال الرسالة</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2024 صِلَة – SILA. جميع الحقوق محفوظة</p>
+                <div class="footer-lang">
+                    <button class="lang-btn-footer active" data-lang="ar">العربية</button>
+                    <button class="lang-btn-footer" data-lang="en">English</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- Add responsive styles specific for this page inline for simplicity in Grid -->
+    <style>
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</body>
+
+</html>

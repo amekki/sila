@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا | صِلَة – SILA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+    <div class="language-bar">
+        <div class="container">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ar">العربية</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+            <div class="top-contact">
+                <a href="mailto:info@sila-platform.com"><i class="fas fa-envelope"></i> info@sila-platform.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nav Same as Index -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>صِلَة<span class="logo-en">SILA</span></h1>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a>
+                    <a href="about.html" class="nav-link" data-i18n="nav.about">حول صِلَة</a>
+                    <a href="who-we-are.html" class="nav-link" data-i18n="nav.whoWeAre">من نحن</a>
+                    <a href="services.html" class="nav-link active" data-i18n="nav.services">ماذا نقدم</a>
+                    <a href="packages.html" class="nav-link" data-i18n="nav.packages">الباقات</a>
+                    <a href="contact.html" class="nav-link" data-i18n="nav.contact">اتصل بنا</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-outline" data-i18n="nav.login">تسجيل الدخول</a>
+                    <a href="register.html" class="btn btn-primary" data-i18n="nav.register">التسجيل</a>
+                </div>
+                <button class="mobile-menu-toggle"
+                    id="mobileMenuToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header style="background: var(--gradient-hero); padding: 100px 0; color: white; text-align: center;">
+        <div class="container">
+            <h1 data-i18n="servicesPreview.title" style="font-size: 3rem; font-weight: 900; margin-bottom: 20px;">
+                خدماتنا</h1>
+            <p data-i18n="servicesPreview.subtitle" style="font-size: 1.5rem; opacity: 0.9;">حلول شاملة لتعزيز حضورك
+                الرقمي</p>
+        </div>
+    </header>
+
+    <!-- Services List -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div class="services-list" style="display: flex; flex-direction: column; gap: 60px;">
+
+                <!-- Service 1: Social Media -->
+                <div id="social" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-social.png" alt="Social Media" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">تواصل اجتماعي</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--primary-color);"
+                            data-i18n="services.social.title">إدارة حسابات التواصل الاجتماعي</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.social.fullDesc">
+                            نصمم استراتيجية محتوى شاملة، ننشر بانتظام، نتفاعل مع جمهورك، ونحلل الأداء لضمان أفضل
+                            النتائج.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=social" class="btn btn-primary"
+                                data-i18n="services.social.cta1">اطلب الآن</a>
+                            <a href="packages.html" class="btn btn-outline" data-i18n="services.social.cta2">عرض
+                                الباقات</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Visual Content -->
+                <div id="content" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; flex-direction: row-reverse;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-video.png" alt="Content Production" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">إنتاج محتوى</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--secondary-dark);"
+                            data-i18n="services.content.title">إنتاج محتوى بصري ومرئي</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.content.fullDesc">
+                            تصوير احترافي، تصميم جرافيك مبتكر، فيديوهات تسويقية، وموشن جرافيك يعكس هويتك بأسلوب عصري.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=content" class="btn btn-primary"
+                                data-i18n="services.content.cta1">اطلب الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Content Writing -->
+                <div id="writing" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-writing.png" alt="Copywriting" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">كتابة محتوى</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--primary-color);"
+                            data-i18n="services.writing.title">كتابة محتوى إعلامي وتسويقي</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.writing.fullDesc">
+                            مقالات، بيانات صحفية، نصوص إعلانية، ومحتوى تسويقي يجذب العملاء ويعزز مصداقيتك.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=writing" class="btn btn-primary"
+                                data-i18n="services.writing.cta1">احصل على المحتوى</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: PR Consulting -->
+                <div id="consulting" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; flex-direction: row-reverse;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-consulting.png" alt="Consulting" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">استشارات</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--secondary-dark);"
+                            data-i18n="services.consulting.title">استشارات علاقات عامة</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.consulting.fullDesc">
+                            نساعدك في بناء سمعة قوية، إدارة العلاقات الإعلامية، وتطوير استراتيجيات تواصل فعّالة.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=consulting" class="btn btn-primary"
+                                data-i18n="services.consulting.cta1">احجز استشارة</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5: Event Coverage -->
+                <div id="events" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-events.png" alt="Media Coverage" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">تغطية إعلامية</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--primary-color);"
+                            data-i18n="services.events.title">تغطية إعلامية للفعاليات</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.events.fullDesc">
+                            توثيق فعالياتك بأعلى جودة احترافية من تصوير وبث مباشر وتقارير.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=events" class="btn btn-primary"
+                                data-i18n="services.events.cta1">وثّق فعاليتك</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6: Training -->
+                <div id="training" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; flex-direction: row-reverse;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-training.png" alt="Training" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">تدريب</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--secondary-dark);"
+                            data-i18n="services.training.title">دورات وورشات تدريبية</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.training.fullDesc">
+                            برامج تدريبية متخصصة لتطوير مهارات فريقك في الإعلام الرقمي.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=training" class="btn btn-primary"
+                                data-i18n="services.training.cta1">سجّل في التدريب</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 7: Crisis Management -->
+                <div id="crisis" class="service-card"
+                    style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; height: 300px;" class="image-card-figure">
+                        <img src="assets/images/service-consulting.png" alt="Crisis Management" class="image-card-img">
+                        <div class="image-overlay">
+                            <span style="color:white; font-size: 1.5rem; font-weight:bold;">أزمات إعلامية</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 2rem; margin-bottom: 15px; color: var(--primary-color);"
+                            data-i18n="services.crisis.title">إدارة الأزمات الإعلامية</h2>
+                        <p style="font-size: 1.2rem; color: var(--gray-600); margin-bottom: 25px; line-height: 1.7;"
+                            data-i18n="services.crisis.fullDesc">
+                            استجابة سريعة وإدارة احترافية لحماية سمعة مؤسستك في الأوقات الصعبة.
+                        </p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="request-service.html?service=crisis" class="btn btn-primary"
+                                data-i18n="services.crisis.cta1">حافظ على سمعتك</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2024 صِلَة – SILA. جميع الحقوق محفوظة</p>
+                <div class="footer-lang">
+                    <button class="lang-btn-footer active" data-lang="ar">العربية</button>
+                    <button class="lang-btn-footer" data-lang="en">English</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
